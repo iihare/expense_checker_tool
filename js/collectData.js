@@ -66,10 +66,6 @@
     const field = document.getElementById(id);
 
     if (!field) {
-      console.warn(
-        `[collectData] 找不到 HTML 欄位：#${id}`
-      );
-
       return "";
     }
 
