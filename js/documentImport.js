@@ -368,7 +368,7 @@
         allPages.push(...result.pages);
 
       } catch (error) {
-        console.error(`申請書 OCR 失敗：${file.name}`, error);
+        //console.error("申請書 OCR 失敗：", error);
         failedFiles.push(file.name);
       }
     }
@@ -400,7 +400,7 @@
       }
 
     } catch (error) {
-      console.error("申請書解析失敗：", error);
+      //console.error("申請書解析失敗：", error);
 
       setImportFeedback(
         "申請書 OCR 已完成，但解析資料時發生錯誤。"
@@ -415,7 +415,7 @@
       writeApplicationData(parsed);
 
     } catch (error) {
-      console.error("申請書資料寫回失敗：", error);
+      //console.error("申請書資料寫回失敗：", error);
 
       setImportFeedback(
         "申請書解析完成，但寫回表單時發生錯誤。"
@@ -488,24 +488,7 @@
     if (!rawText) {
       throw new Error("Gemini API 未回傳任何解析內容。");
     }
-    //暫時加入
-    console.log("Gemini 回傳文字長度：", rawText.length);
 
-    console.log(
-      "Gemini finishReason：",
-      firstCandidate?.finishReason
-    );
-    
-    console.log(
-      "Gemini 回傳是否以 } 結尾：",
-      rawText.trim().endsWith("}")
-    );
-    
-    console.log(
-      "Gemini 使用 Token 資訊：",
-      data.usageMetadata
-    );
-    //暫時加入結束
     const result = JSON.parse(rawText);
   
     if (
@@ -792,10 +775,6 @@
             `正在使用 ${modelName} 辨識經費表……`
           );
   
-          console.log(
-            `正在呼叫 ${modelName}，第 ${attempt + 1} 次`
-          );
-  
           const token = sessionStorage.getItem("expenseToolToken");
 
           const response = await fetch(url, {
@@ -817,10 +796,6 @@
           // API 成功。
           if (response.ok && !responseData.error) {
             data = responseData;
-  
-            console.log(
-              `成功使用模型完成辨識：${modelName}`
-            );
   
             break;
           }
@@ -852,11 +827,11 @@
   
               // 遞增等待：約 2 秒、4 秒，加上少量隨機值
               const delay = 2000 * 2 ** attempt + Math.floor(Math.random() * 500);
-  
+              /*
               console.warn(
                 `${modelName} 發生錯誤 (${response.status})，` +
                 `${Math.round(delay / 1000)} 秒後重試。`
-              );
+              );*/
   
               setImportFeedback(
                 `${modelName} 暫時忙碌，等待後重新嘗試……`
@@ -871,9 +846,9 @@
   
             // 同一模型重試仍失敗，跳出內層迴圈，
             // 改用下一個備援模型。
-            console.warn(
+            /*console.warn(
               `${modelName} 重試後仍無法使用，準備切換備援模型。`
-            );
+            );*/
   
             break;
           }
@@ -946,15 +921,15 @@
         `經費表辨識完成！共取得 ${formattedRows.length} 筆經費資料。`
       );
   
-      console.log("Gemini 解析結果：", formattedRows);
+      //console.log("Gemini 解析結果：", formattedRows);
   
       return true;
   
     } catch (error) {
-      console.error(
+      /*console.error(
         "經費表 Gemini API 處理失敗：",
         error
-      );
+      );*/
   
       setImportFeedback(
         `經費表辨識失敗：${error.message}`
@@ -1008,7 +983,7 @@
             await processApplicationFiles();
   
         } catch (error) {
-          console.error("申請書處理失敗：", error);
+          //console.error("申請書處理失敗：", error);
   
           setImportFeedback(
             "申請書處理時發生未預期的錯誤。"
@@ -1023,7 +998,7 @@
             await processExpenseFiles();
   
         } catch (error) {
-          console.error("經費表處理失敗：", error);
+          //console.error("經費表處理失敗：", error);
   
           setImportFeedback(
             "經費表處理時發生未預期的錯誤。"
@@ -1137,7 +1112,7 @@
       }
   
     } catch (error) {
-      console.error("登入狀態確認失敗：", error);
+      //console.error("登入狀態確認失敗：", error);
   
       // 網路錯誤時不視為已登入，但保留 Token 供重新連線後使用。
       isAuthenticated = false;
@@ -1228,7 +1203,7 @@
       );
   
     } catch (error) {
-      console.error("登入失敗：", error);
+      //console.error("登入失敗：", error);
   
       if (messageBox) {
         messageBox.textContent =
