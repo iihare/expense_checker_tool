@@ -837,11 +837,13 @@
       y: Math.round(i.bounds.y)
     });
 
+    /*
     console.log("=== page1 items ===");
     console.table(page1Items.map(toRow));
 
     console.log("=== page2 items ===");
     console.table(page2Items.map(toRow));
+    */
     // ▲▲▲ 除錯完成後可刪除 ▲▲▲
 
     // ---------- 第一頁文字欄位 ----------
