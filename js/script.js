@@ -61,10 +61,6 @@
   $("openAddModalIcon").addEventListener("click", openModal);
   $("closeModalX").addEventListener("click", closeModal);
   $("cancelModalBtn").addEventListener("click", closeModal);
-  /*
-  $("expenseModalBackdrop").addEventListener("click", (event) => {
-    if (event.target === $("expenseModalBackdrop")) closeModal();
-  });*/
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && $("expenseModalBackdrop").classList.contains("open")) closeModal();
   });
@@ -531,33 +527,33 @@ async function startCheck() {
 
     if (type === "人民團體") {
       const associationResult = await checkAssociationData();
-      console.log("人民團體檢查結果：", associationResult);
+      //console.log("人民團體檢查結果：", associationResult);
     }
 
     // 4. 檢查申請書金額
     const amountResult = checkAmount();
-    console.log("申請書金額檢查結果：", amountResult);
+    //console.log("申請書金額檢查結果：", amountResult);
 
     // 5. 檢查經費表
     const budgetResult = checkBudgetData();
-    console.log("經費表檢查結果：", budgetResult);
+    //console.log("經費表檢查結果：", budgetResult);
 
     // 6. 比對申請書與經費表金額
     const summaryResult = window.compareSummary();
-    console.log("申請書與經費表交叉比對結果：", summaryResult);
+    //console.log("申請書與經費表交叉比對結果：", summaryResult);
 
     // 7. 更新檢查摘要側邊欄
     window.renderCheckSummary();
 
   } catch (error) {
-    console.error("檢查作業發生錯誤：", error);
+    //console.error("檢查作業發生錯誤：", error);
+    showToast("檢查作業發生錯誤，請重新操作或聯絡管理者。");
   }finally {
     // 無論成功或失敗，都恢復按鈕
     button.disabled = false;
     button.textContent = originalText;
   }
 }
-
 
   // 提供經費清單的唯讀副本給其他腳本
   window.getExpenseRows = function () {
